@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゴミ置き場</title>
+<meta name="description" content="?">
+<style>
+  :root {
+    --bg: #fbfbfa;
+    --text: #222;
+    --muted: #8a8a8a;
+    --line: #aaa;
+    --font: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New",
+            "BIZ UDGothic", "Noto Sans Mono CJK JP", Meiryo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 14px/1.9 var(--font);
+    letter-spacing: .04em;
+    text-align: center;
+  }
+  a { color: inherit; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 4rem 1.25rem 3rem; }
+
+  /* name */
+  h1 { margin: 0 0 3rem; font-size: 14px; font-weight: normal; letter-spacing: .6em; }
+
+  /* Nav */
+  nav { display: flex; justify-content: center; flex-wrap: wrap; gap: .5rem 2rem; margin-bottom: 4rem; }
+  nav button {
+    background: none; border: 0; padding: .25rem 0; cursor: pointer;
+    font: inherit; letter-spacing: inherit; color: var(--muted);
+  }
+  nav button:hover, nav button[aria-current="page"] { color: var(--text); }
+  nav button[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; }
+  nav button:focus-visible { outline: 1px dashed var(--text); outline-offset: 4px; }
+
+  .small { color: var(--muted); font-size: 12px; letter-spacing: .2em; }
+
+  /* List */
+  .list { list-style: none; margin: 0 auto; padding: 0; max-width: 480px; text-align: left; }
+  .list li { padding: .9rem 0; border-bottom: 1px dotted var(--line); }
+  .list li:first-child { border-top: 1px dotted var(--line); }
+  .list .name { display: block; }
+  .list .desc { display: block; color: var(--muted); font-size: 12px; line-height: 1.7; }
+  .list a { text-decoration: none; }
+  .list a::before { content: "[ "; color: var(--muted); }
+  .list a::after  { content: " ]"; color: var(--muted); }
+  .list a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+  /* Gallery */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 1rem; }
+  .grid figure { margin: 0; }
+  .grid img, .grid .ph {
+    display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover;
+    border: 1px solid var(--line);
+  }
+  .grid .ph { display: grid; place-items: center; color: var(--muted); font-size: 12px; }
+  .grid figcaption { margin-top: .4rem; color: var(--muted); font-size: 12px; }
+
+  .grid a { display: block; cursor: zoom-in; }
+  .grid a:hover img { border-color: var(--text); }
+
+  /* Expand */
+  #viewer {
+    width: 100%; height: 100%; max-width: none; max-height: none;
+    margin: 0; padding: 1rem; border: 0; background: transparent; color: var(--text);
+    text-align: center;
+  }
+  #viewer::backdrop { background: rgba(251, 251, 250, .97); }
+  #viewer[open] {
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem;
+  }
+  #viewer img { max-width: 100%; max-height: calc(100vh - 8rem); object-fit: contain; }
+  #viewer p { margin: 0; min-height: 1.9em; }
+  .vbtn {
+    background: none; border: 0; padding: .25rem .5rem; cursor: pointer;
+    font: inherit; letter-spacing: inherit; color: var(--muted);
+  }
+  .vbtn:hover { color: var(--text); text-decoration: underline; text-underline-offset: 6px; }
+  .vbtn:focus-visible { outline: 1px dashed var(--text); outline-offset: 4px; }
+  #v-close { position: absolute; top: 1rem; right: 1.25rem; }
+  .vnav { display: flex; gap: 2rem; }
+
+  footer { margin-top: 5rem; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Name -->
+  <h1>selemn/聆下</h1>
+
+  <!-- Button -->
+  <nav aria-label="menu">
+    <button type="button" data-tab="link">Link</button>
+    <button type="button" data-tab="works">Works</button>
+    <button type="button" data-tab="gallery">Gallery</button>
+  </nav>
+
+  <main>
+
+    <!-- ========== LINK ========== -->
+    <section data-panel="link">
+      <ul class="list">
+        <li>
+          <a href="https://x.com/selemn_as_leika" target="_blank" rel="noopener">Twitter</a>
+          <span class="desc">Design and Notice</span>
+        </li>
+        <li>
+          <a href="https://space.bilibili.com/zh-Hans/3747580334837664" target="_blank" rel="noopener">bilibili</a>
+          <span class="desc">Chartview and VRC Clip</span>
+        </li>
+        <li>
+          <a href="https://www.youtube.com/@setupyourname" target="_blank" rel="noopener">Youtube</a>
+          <span class="desc">Chartview and VRC Clip</span>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== WORKS ========== -->
+    <section data-panel="works" hidden>
+      <ul class="list">
+        <li>
+          <span class="name">AstroVoyager[RU] (BerryMelody)</span>
+          <span class="desc">Selected work from bm四周年譜面征集大赛</span>
+          <a href="https://www.bilibili.com/opus/1280859973292654614?spm_id_from=333.1387.0.0" target="_blank" rel="noopener        ">open</a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ========== GALLERY ========== -->
+    <section data-panel="gallery" hidden>
+      <div class="grid">
+        <figure>
+          <a href="images/large/261214.webp" target="_blank" rel="noopener">
+            <img src="images/thumb/261214t.webp" alt="" loading="lazy">
+          </a>
+          <figcaption>261214</figcaption>
+        </figure>
+        <figure>
+          <a href="images/large/261215.webp" target="_blank" rel="noopener">
+            <img src="images/thumb/261215t.webp" alt="" loading="lazy">
+          </a>
+          <figcaption>261215</figcaption>
+        </figure>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="small">since 2026</footer>
+</div>
+
+<!-- Expand -->
+<dialog id="viewer" aria-label="画像の拡大表示">
+  <button type="button" class="vbtn" id="v-close">Close</button>
+  <img id="v-img" alt="">
+  <p class="small" id="v-cap"></p>
+  <div class="vnav">
+    <button type="button" class="vbtn" id="v-prev">Prev</button>
+    <button type="button" class="vbtn" id="v-next">Next</button>
+  </div>
+</dialog>
+
+<script>
+  const tabs   = document.querySelectorAll("nav button");
+  const panels = document.querySelectorAll("[data-panel]");
+
+  function show(name) {
+    const exists = [...panels].some(p => p.dataset.panel === name);
+    if (!exists) name = "link";
+    panels.forEach(p => { p.hidden = p.dataset.panel !== name; });
+    tabs.forEach(t => {
+      t.setAttribute("aria-current", t.dataset.tab === name ? "page" : "false");
+    });
+  }
+
+  tabs.forEach(t => t.addEventListener("click", () => { location.hash = t.dataset.tab; }));
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+
+  // ===== Expand =====
+  const viewer = document.getElementById("viewer");
+  const vImg = document.getElementById("v-img");
+  const vCap = document.getElementById("v-cap");
+  const links = [...document.querySelectorAll(".grid a")];
+  let current = 0;
+
+  function openAt(i) {
+    current = (i + links.length) % links.length;
+    const a = links[current];
+    const thumb = a.querySelector("img");
+    vImg.src = a.href;
+    vImg.alt = thumb ? thumb.alt : "";
+    const cap = a.closest("figure").querySelector("figcaption");
+    vCap.textContent = cap ? cap.textContent : "";
+    if (!viewer.open) viewer.showModal();
+  }
+
+  links.forEach((a, i) => a.addEventListener("click", e => {
+    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
+    e.preventDefault();
+    openAt(i);
+  }));
+  document.getElementById("v-close").addEventListener("click", () => viewer.close());
+  document.getElementById("v-prev").addEventListener("click", () => openAt(current - 1));
+  document.getElementById("v-next").addEventListener("click", () => openAt(current + 1));
+  viewer.addEventListener("click", e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener("close", () => vImg.removeAttribute("src"));
+  document.addEventListener("keydown", e => {
+    if (!viewer.open) return;
+    if (e.key === "ArrowLeft") openAt(current - 1);
+    if (e.key === "ArrowRight") openAt(current + 1);
+  });
+</script>
+</body>
+</html>
