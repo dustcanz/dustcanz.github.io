@@ -8,6 +8,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ゴミ置き場</title>
+<script>
+  // Theme: saved choice > system setting
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t !== "light" && t !== "dark") {
+      t = window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    }
+    document.documentElement.setAttribute("data-theme", t);
+  })();
+</script>
 <meta name="description" content="?">
 <style>
   :root {
@@ -17,6 +28,14 @@
     --line: #aaa;
     --font: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Courier New",
             "BIZ UDGothic", "Noto Sans Mono CJK JP", Meiryo, monospace;
+  }
+  :root { color-scheme: light; }
+  :root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #161615;
+    --text: #e6e6e4;
+    --muted: #8f8f8f;
+    --line: #4a4a4a;
   }
   * { box-sizing: border-box; }
   body {
@@ -76,6 +95,7 @@
     text-align: center;
   }
   #viewer::backdrop { background: rgba(251, 251, 250, .97); }
+  :root[data-theme="dark"] #viewer::backdrop { background: rgba(22, 22, 21, .97); }
   #viewer[open] {
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .75rem;
   }
@@ -90,12 +110,34 @@
   #v-close { position: absolute; top: 1rem; right: 1.25rem; }
   .vnav { display: flex; gap: 2rem; }
 
+  /* Theme toggle（ライト時は ■、ダーク時は □ を表示） */
+  .theme-toggle {
+    position: absolute; top: 1rem; right: 1.25rem;
+    display: grid; place-items: center; width: 2rem; height: 2rem; padding: 0;
+    background: none; border: 0; cursor: pointer; color: var(--muted);
+  }
+  .theme-toggle:hover { color: var(--text); }
+  .theme-toggle:focus-visible { outline: 1px dashed var(--text); outline-offset: 4px; }
+  .theme-toggle svg { display: none; width: 16px; height: 16px; }
+  :root:not([data-theme="dark"]) .theme-toggle .i-filled { display: block; }
+  :root[data-theme="dark"] .theme-toggle .i-outline { display: block; }
+
   footer { margin-top: 5rem; }
   .secret { text-decoration: none; cursor: default; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
+<!-- Theme toggle -->
+<button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark theme" title="Switch theme">
+  <svg class="i-filled" viewBox="0 0 16 16" aria-hidden="true">
+    <rect x="3" y="3" width="10" height="10" fill="currentColor" shape-rendering="crispEdges"/>
+  </svg>
+  <svg class="i-outline" viewBox="0 0 16 16" aria-hidden="true">
+    <rect x="3.75" y="3.75" width="8.5" height="8.5" fill="none" stroke="currentColor" stroke-width="1.5" shape-rendering="crispEdges"/>
+  </svg>
+</button>
+
 <div class="wrap">
 
   <!-- Name -->
@@ -229,6 +271,20 @@
     if (e.key === "ArrowLeft") openAt(current - 1);
     if (e.key === "ArrowRight") openAt(current + 1);
   });
+
+  // ===== Theme toggle =====
+  const themeBtn = document.getElementById("theme-toggle");
+  function updateThemeLabel() {
+    const dark = document.documentElement.dataset.theme === "dark";
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  }
+  themeBtn.addEventListener("click", () => {
+    const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    updateThemeLabel();
+  });
+  updateThemeLabel();
 </script>
 </body>
 </html>
